@@ -34,10 +34,10 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertSame;
 
 public class SelectionCopyTest extends TestBase {
 
@@ -46,16 +46,16 @@ public class SelectionCopyTest extends TestBase {
         loadContent("<html><body><p>This is a test.</p></body></html>");
 
         submit(() -> {
-            assertSame(Worker.State.SUCCEEDED, getEngine().getLoadWorker().getState(),
-                    "Page should be loaded");
+            assertSame("Page should be loaded",
+                    Worker.State.SUCCEEDED, getEngine().getLoadWorker().getState());
             assertSelection("None");
 
             copyShortcut();
             // After a copy action with no selection, the selection type should still be "None"
             assertSelection("None");
 
-            assertEquals("This is a test.", getEngine().executeScript("document.body.innerText"),
-                    "The engine is still alive and the content remains unchanged after copy with no selection");
+            assertEquals("The engine is still alive and the content remains unchanged after copy with no selection",
+                    "This is a test.", getEngine().executeScript("document.body.innerText"));
         });
 
     }
@@ -65,8 +65,8 @@ public class SelectionCopyTest extends TestBase {
         loadContent("<html><body><p>This is a test.</p></body></html>");
 
         submit(() -> {
-            assertSame(Worker.State.SUCCEEDED, getEngine().getLoadWorker().getState(),
-                    "Page should be loaded");
+            assertSame("Page should be loaded",
+                    Worker.State.SUCCEEDED, getEngine().getLoadWorker().getState());
 
             mousePress();
             // After a mouse press, the selection type should be "Caret"
@@ -84,8 +84,8 @@ public class SelectionCopyTest extends TestBase {
         loadContent("<html><body><p>This is a test.</p></body></html>");
 
         submit(() -> {
-            assertSame(Worker.State.SUCCEEDED, getEngine().getLoadWorker().getState(),
-                    "Page should be loaded");
+            assertSame("Page should be loaded",
+                    Worker.State.SUCCEEDED, getEngine().getLoadWorker().getState());
 
             mousePress();
             // After a mouse press, the selection type should be "Caret"
@@ -113,8 +113,8 @@ public class SelectionCopyTest extends TestBase {
         loadContent("<html><body><p>This is a test.</p></body></html>");
 
         submit(() -> {
-            assertSame(Worker.State.SUCCEEDED, getEngine().getLoadWorker().getState(),
-                    "Page should be loaded");
+            assertSame("Page should be loaded",
+                    Worker.State.SUCCEEDED, getEngine().getLoadWorker().getState());
 
             mousePress();
             // After a mouse press, the selection type should be "Caret"
@@ -152,7 +152,7 @@ public class SelectionCopyTest extends TestBase {
     }
 
     private void assertSelection(String expectedType) {
-        assertEquals(expectedType, getEngine().executeScript("window.getSelection().type"),
-                "Selection type should match expected");
+        assertEquals("Selection type should match expected",
+                expectedType, getEngine().executeScript("window.getSelection().type"));
     }
 }
